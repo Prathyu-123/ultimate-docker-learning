@@ -1,0 +1,88 @@
+# 🐳 Day 1: Introduction to Containers and Docker
+
+## 📝 Learning Objectives
+- Understand the limitations of Virtual Machines (VMs)
+- Define what a container is
+- Identify the key characteristics of containers (lightweight, portable)
+- Understand the role of Docker as a containerization platform
+
+---
+
+## 1️⃣ The Problem Containers Solve (VM Wastage)
+
+Virtualization (VMs) solved the problem of **resource wastage** at the physical server level —  
+allowing one physical server to host multiple operating systems.  
+But VMs introduced a new inefficiency 👇  
+
+### ⚠️ The VM Resource Wastage Problem
+- A Virtual Machine (VM) must run a full **Guest Operating System**, including its kernel.  
+- Each VM is given a **fixed amount of CPU, RAM, and disk** (e.g., 25 GB disk, 15 GB RAM).  
+- The app inside might use only a small fraction (e.g., 10 GB disk).  
+- The **remaining allocated resources are wasted**, leading to high infra cost in large-scale setups.
+
+### 💡 The Solution: Containers
+Containers provide **OS-level virtualization** — no need for a full guest OS.  
+They share the host OS kernel, drastically cutting down resource usage.  
+
+Result 👉 More applications per host, less wastage, faster startup.
+
+---
+
+## 2️⃣ What is a Container? 📦
+
+A **container** is a standardized, executable unit that packages:
+> Application code + Dependencies + Configurations + Binaries
+
+### ⚙️ Key Characteristics
+| Feature | Description |
+|----------|--------------|
+| **Lightweight** | Shares the host OS kernel — no full OS needed |
+| **Minimal** | Includes only essential libraries and dependencies |
+| **Small Footprint** | Container image ≈ 100–300 MB vs VM ≈ 1–5 GB |
+| **Portable** | “Run anywhere” — laptop, cloud, or Kubernetes cluster |
+
+👉 Because containers bundle everything needed, the app runs consistently everywhere.
+
+---
+
+## 3️⃣ Docker and Container Architecture
+
+**Docker** is the most popular containerization platform to build, ship, and run containers.
+
+### 🧩 Typical Container Architecture
+
+| Host OS (Linux VM or bare metal)              |              |     |
+| --------------------------------------------- | ------------ | --- |
+| Docker Engine (daemon)                        |              |     |
+| -------------------------------------------   |              |     |
+| Container 1                                   | Container 2  | ... |
+| (App + Libs)                                  | (App + Libs) |     |
+| +-------------------------------------------+ |              |     |
+
+
+- **Host OS** → Provides the kernel and hardware resources.  
+- **Docker Engine** → Manages container lifecycle (build, run, stop).  
+- **Containers** → Isolated environments sharing the Host OS kernel.
+
+✅ Most companies run **containers inside VMs** for an extra layer of isolation and security.
+
+---
+
+## 4️⃣ The Containerization Workflow
+
+Docker manages three core components — **Dockerfile → Image → Container**
+
+| Component | Description | State | Example Command |
+|------------|--------------|--------|------------------|
+| **Dockerfile** | Text file with instructions to build an image. | Blueprint | `FROM node:18`<br>`COPY . /app` |
+| **Image** | A read-only snapshot built from the Dockerfile. | Template | `docker build -t myapp .` |
+| **Container** | Runnable instance of an image (your app). | Running Instance | `docker run myapp` |
+
+---
+
+### 💬 Summary
+Containers solve VM inefficiencies by removing the need for full OSes.  
+They are lightweight, portable, and fast — and **Docker** is the most popular platform to manage them.
+
+---
+
